@@ -88,8 +88,34 @@ main{max-width:760px;margin:auto;padding:4px 16px calc(110px + env(safe-area-ins
 
 /* task rows */
 .list{display:flex;flex-direction:column;gap:8px}
-.task{display:flex;align-items:center;gap:10px;padding:13px 12px 13px 16px;border-radius:16px;background:var(--tint);border:1px solid rgba(15,23,42,.04);animation:fade .25s ease}
-.task .main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0}
+.task{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 12px 13px 16px;border-radius:16px;background:var(--tint);border:1px solid rgba(15,23,42,.04);animation:fade .25s ease}
+.task .main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;outline:0}
+.sub-toggle{display:flex;align-items:center;gap:4px;border:0;background:rgba(255,255,255,.75);border-radius:8px;height:22px;padding:0 6px 0 7px;font-size:12px;font-weight:600;color:var(--ink2)}
+.sub-toggle svg{width:13px!important;height:13px!important;opacity:1!important}
+.sub-toggle svg:last-child{transition:transform .2s}
+.sub-toggle.open svg:last-child{transform:rotate(180deg)}
+.sub-toggle.full{color:var(--done)}
+.subs{flex-basis:100%;display:flex;flex-direction:column;gap:2px;margin:2px 0 0;padding-top:8px;border-top:1px dashed rgba(15,23,42,.12);animation:fade .2s}
+.sub{display:flex;align-items:center;gap:10px;padding:6px 2px;font-size:14px;cursor:pointer;line-height:1.35}
+.sub.on span{text-decoration:line-through;color:var(--muted)}
+.ck{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border-radius:6px;border:1.6px solid #C3C8D2;background:#fff;display:grid;place-items:center;flex:none;cursor:pointer;transition:.15s}
+.ck:checked{background:var(--done);border-color:var(--done)}
+.ck:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+/* subtasks in sheet */
+.se{margin-top:12px}
+.se-list{display:flex;flex-direction:column;max-height:34dvh;overflow-y:auto}
+.se-row{display:flex;align-items:center;gap:10px;padding:2px 2px 2px 4px}
+.se-text{flex:1;min-width:0;border:0;outline:0;background:none;font-size:15px;padding:8px 0;border-bottom:1px solid transparent}
+.se-text:focus{border-bottom-color:var(--line)}
+.se-row:has(.ck:checked) .se-text{text-decoration:line-through;color:var(--muted)}
+.se-x{border:0;background:none;color:var(--muted);width:30px;height:30px;display:grid;place-items:center;border-radius:8px;flex:none}
+.se-x svg{width:16px;height:16px}
+.se-add{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px 0 12px;border-radius:13px;background:var(--soft);color:var(--muted);margin-top:6px}
+.se-add svg{width:17px;height:17px;flex:none}
+.se-add input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:15px;color:var(--ink)}
+.se-add input::placeholder{color:#A3AAB7}
+.se-plus{width:34px;height:34px;border-radius:10px;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.se-plus svg{width:16px;height:16px}
 .t-title{font-weight:600;font-size:15px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .task.done .t-title{color:var(--ink2);text-decoration:line-through;text-decoration-color:rgba(15,23,42,.25)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--ink2)}
@@ -115,13 +141,13 @@ main{max-width:760px;margin:auto;padding:4px 16px calc(110px + env(safe-area-ins
 .fab svg{width:26px;height:26px}
 
 /* sheet */
-dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);box-shadow:0 -10px 40px rgba(16,24,40,.15)}
+dialog.sheet{overflow-y:auto;border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92dvh;border-radius:24px 24px 0 0;background:#fff;color:var(--ink);box-shadow:0 -10px 40px rgba(16,24,40,.15)}
 dialog.sheet[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
 dialog::backdrop{background:rgba(15,23,42,.32);backdrop-filter:blur(2px)}
 .sheet-in{padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
 .grab{width:38px;height:4px;border-radius:4px;background:#E2E5EA;margin:-10px auto 14px}
 @media(min-width:640px){dialog.sheet{margin:auto;border-radius:24px}.grab{display:none}}
-.f-title{width:100%;border:0;outline:0;font-size:20px;font-weight:600;padding:4px 0 14px;border-bottom:1px solid var(--line);background:none}
+.f-title{width:100%;border:0;outline:0;resize:none;overflow:hidden;line-height:1.35;display:block;font-size:20px;font-weight:600;padding:4px 0 14px;border-bottom:1px solid var(--line);background:none}
 .f-title::placeholder{color:#B6BDC9;font-weight:500}
 .f-title.shake{animation:shake .3s}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -261,7 +287,11 @@ dialog::backdrop{background:rgba(15,23,42,.32);backdrop-filter:blur(2px)}
 <dialog id="sheet" class="sheet">
   <form id="form" class="sheet-in" novalidate>
     <div class="grab"></div>
-    <input id="fTitle" class="f-title" data-tp="titlePh" autocomplete="off" maxlength="200">
+    <textarea id="fTitle" class="f-title" data-tp="titlePh" rows="1" maxlength="200"></textarea>
+    <div class="se">
+      <div class="se-list" id="fSubList"></div>
+      <div class="se-add"><i data-ic="listChecks"></i><input id="subNew" data-tp="subPh" maxlength="200" autocomplete="off" enterkeyhint="enter"><button type="button" class="se-plus" id="subAdd" data-ta="subPh"><i data-ic="plus"></i></button></div>
+    </div>
     <div class="row2">
       <label class="field"><i data-ic="cal"></i><input type="date" id="fDate"></label>
       <label class="field"><i data-ic="clock"></i><input type="time" id="fTime"></label>
@@ -285,7 +315,7 @@ import { getDatabase, ref, onValue, push, set, update, remove } from "https://ww
 /* ================= Firebase ================= */
 // Realtime Database URL — copy it from Firebase console › Realtime Database (top of the Data tab).
 // If you chose Singapore region it looks like: https://my-tasks-4217e-default-rtdb.asia-southeast1.firebasedatabase.app
-const DB_URL = "https://my-tasks-4217e-default-rtdb.firebaseio.com";
+const DB_URL = "https://my-tasks-4217e-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBA0q9A2mJrtjTA6VJ6n3p7KeLhbgwBwVY",
@@ -321,7 +351,9 @@ const I18N = {
     deleted:"মুছে ফেলা হয়েছে", undo:"ফেরান", calAdded:"ক্যালেন্ডারে অ্যালার্ম সেট হয়েছে",
     calFail:"ক্যালেন্ডারে যোগ হয়নি", openCal:"নিজে যোগ করুন", dueNow:"ডেডলাইন এখন",
     nothingExport:"এক্সপোর্ট করার মতো কাজ নেই", authErr:"লগইন হয়নি", dbErr:"ডেটা লোড হয়নি",
-    cols:["কাজ","ডেডলাইন","সময় (GMT+6)","অবস্থা","তৈরি","সম্পন্ন হয়েছে"]
+    syncErr:"সার্ভারে সংরক্ষণ হচ্ছে না — ইন্টারনেট/ডেটাবেস দেখুন",
+    subPh:"সাবটাস্ক যোগ করুন",
+    cols:["কাজ","ডেডলাইন","সময় (GMT+6)","অবস্থা","তৈরি","সম্পন্ন হয়েছে","সাবটাস্ক"]
   },
   en: {
     app:"Planner", tagline:"Plan it. Track it. Finish on time.", login:"Continue with Google",
@@ -335,7 +367,9 @@ const I18N = {
     deleted:"Deleted", undo:"Undo", calAdded:"Calendar alarm set",
     calFail:"Couldn't add to Calendar", openCal:"Add manually", dueNow:"Deadline now",
     nothingExport:"Nothing to export", authErr:"Sign-in failed", dbErr:"Couldn't load data",
-    cols:["Task","Deadline","Time (GMT+6)","Status","Created","Completed on"]
+    syncErr:"Not saving to server — check internet/database",
+    subPh:"Add subtask",
+    cols:["Task","Deadline","Time (GMT+6)","Status","Created","Completed on","Subtasks"]
   }
 };
 
@@ -352,6 +386,9 @@ const ICONS = {
   trash:'<path d="M3 6h18M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6M19 6l-.8 13.2a2 2 0 0 1-2 1.8H7.8a2 2 0 0 1-2-1.8L5 6"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  listChecks:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>'
 };
 const GOOGLE_SVG = '<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -363,7 +400,7 @@ let lang = localStorage.getItem("lang") || "bn";
 let user = null, tasks = {}, unsubTasks = null;
 let filter = new Set(DEFAULT_FILTER);
 let view = "tasks";
-let editingId = null, sheetStatus = "todo";
+let editingId = null, sheetStatus = "todo", sheetSubs = [];
 let range = null; // set at boot (current month)
 let calTok = (() => { try { return JSON.parse(sessionStorage.getItem("calTok") || "null"); } catch { return null; } })();
 
@@ -435,7 +472,7 @@ onAuthStateChanged(auth, (u) => {
   $("#meName").textContent = u.displayName || ""; $("#meEmail").textContent = u.email || "";
   render();
   unsubTasks = onValue(ref(db, path()), (snap) => { tasks = snap.val() || {}; render(); checkDue(); },
-    (err) => toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 8000));
+    (err) => toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 15000));
 });
 
 $("#avatar").addEventListener("click", (e) => { e.stopPropagation(); $("#menu").classList.toggle("hidden"); });
@@ -493,25 +530,43 @@ function relLabel(x) {
 function renderList() {
   const list = visibleTasks();
   if (!list.length) { $("#list").innerHTML = `<div class="empty">${ic("inbox")}${t("empty")}</div>`; return; }
-  $("#list").innerHTML = list.map(x => `
+  $("#list").innerHTML = list.map(x => {
+    const subs = subEntries(x), sd = subs.filter(([, s]) => s.d).length, open = expanded.has(x.id);
+    const subBtn = subs.length ? `<button class="sub-toggle ${sd === subs.length ? "full" : ""} ${open ? "open" : ""}" data-subs>${ic("listChecks")}${num(sd)}/${num(subs.length)}${ic("chev")}</button>` : "";
+    return `
     <div class="task ${x.status}" style="${tint(x.status)}" data-id="${x.id}">
-      <button class="main" data-edit>
+      <div class="main" data-edit role="button" tabindex="0">
         <div class="t-title">${esc(x.title)}</div>
-        <div class="meta"><span>${ic("cal")}${fmtDate(x.deadline)} · ${fmtTime(x.time)}</span>${relLabel(x)}</div>
-      </button>
+        <div class="meta"><span>${ic("cal")}${fmtDate(x.deadline)} · ${fmtTime(x.time)}</span>${relLabel(x)}${subBtn}</div>
+      </div>
       <label class="pill"><span class="dot"></span><span class="lbl">${t(x.status)}</span>
         <select aria-label="status">${STATUSES.map(s => `<option value="${s}" ${s === x.status ? "selected" : ""}>${t(s)}</option>`).join("")}</select>
       </label>
       <button class="cal-btn ${x.calEventId ? "on" : ""}" data-cal title="Google Calendar">${ic(x.calEventId ? "calCheck" : "cal")}</button>
-    </div>`).join("");
+      ${subs.length && open ? `<div class="subs">${subs.map(([k, s]) => `<label class="sub ${s.d ? "on" : ""}"><input type="checkbox" class="ck" data-sub="${k}" ${s.d ? "checked" : ""}><span>${esc(s.t)}</span></label>`).join("")}</div>` : ""}
+    </div>`;
+  }).join("");
 }
+const subEntries = (x) => Object.entries(x.subtasks || {}).filter(([, s]) => s && s.t);
+const expanded = new Set();
 
 $("#list").addEventListener("click", (e) => {
   const row = e.target.closest(".task"); if (!row) return;
-  if (e.target.closest("[data-edit]")) openSheet(row.dataset.id);
-  else if (e.target.closest("[data-cal]")) rowCalendar(row.dataset.id);
+  const id = row.dataset.id;
+  if (e.target.closest("[data-subs]")) { expanded.has(id) ? expanded.delete(id) : expanded.add(id); renderList(); }
+  else if (e.target.closest("[data-edit]")) openSheet(id);
+  else if (e.target.closest("[data-cal]")) rowCalendar(id);
+});
+$("#list").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.matches("[data-edit]")) openSheet(e.target.closest(".task").dataset.id);
 });
 $("#list").addEventListener("change", (e) => {
+  if (e.target.matches(".ck[data-sub]")) {
+    const id = e.target.closest(".task").dataset.id, done = e.target.checked;
+    e.target.closest(".sub").classList.toggle("on", done);
+    update(ref(db, `${path(id)}/subtasks/${e.target.dataset.sub}`), { d: done }).catch(err => toast(err.code || err.message));
+    return;
+  }
   if (e.target.tagName !== "SELECT") return;
   const id = e.target.closest(".task").dataset.id, status = e.target.value;
   update(ref(db, path(id)), { status, updatedAt: Date.now(), completedAt: status === "done" ? Date.now() : null })
@@ -532,13 +587,37 @@ function openSheet(id = null) {
   $("#fDate").value = x?.deadline || todayStr();
   $("#fTime").value = x?.time || DEFAULT_TIME;
   sheetStatus = x?.status || "todo";
+  sheetSubs = x ? subEntries(x).map(([, s]) => ({ t: s.t, d: !!s.d })) : [];
+  $("#subNew").value = "";
+  renderSheetSubs();
   $("#fCal").checked = x ? !!x.calEventId : localStorage.getItem("gcal") !== "0";
   $("#delBtn").classList.toggle("hidden", !id);
   renderSheetStatus();
   sheet.showModal();
+  fitTitle();
   if (!id) setTimeout(() => $("#fTitle").focus(), 60);
 }
 const closeSheet = () => sheet.close();
+const fitTitle = () => { const f = $("#fTitle"); f.style.height = "auto"; f.style.height = f.scrollHeight + "px"; };
+$("#fTitle").addEventListener("input", fitTitle);
+$("#fTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#form").requestSubmit(); } });
+
+/* subtasks inside the sheet */
+function renderSheetSubs() {
+  $("#fSubList").innerHTML = sheetSubs.map((s, i) => `
+    <div class="se-row"><input type="checkbox" class="ck" data-i="${i}" ${s.d ? "checked" : ""}><input class="se-text" data-i="${i}" value="${esc(s.t)}" maxlength="200"><button type="button" class="se-x" data-x="${i}">${ic("x")}</button></div>`).join("");
+}
+function addSheetSub() {
+  const v = $("#subNew").value.trim(); if (!v) return false;
+  sheetSubs.push({ t: v, d: false }); $("#subNew").value = ""; renderSheetSubs();
+  const l = $("#fSubList"); l.scrollTop = l.scrollHeight; return true;
+}
+$("#subAdd").addEventListener("click", () => { addSheetSub(); $("#subNew").focus(); });
+$("#subNew").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addSheetSub(); } });
+$("#fSubList").addEventListener("input", (e) => { if (e.target.matches(".se-text")) sheetSubs[e.target.dataset.i].t = e.target.value; });
+$("#fSubList").addEventListener("change", (e) => { if (e.target.matches(".ck")) sheetSubs[e.target.dataset.i].d = e.target.checked; });
+$("#fSubList").addEventListener("click", (e) => { const x = e.target.closest("[data-x]"); if (x) { sheetSubs.splice(+x.dataset.x, 1); renderSheetSubs(); } });
+$("#fSubList").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#subNew").focus(); } });
 sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 
 $("#fab").addEventListener("click", () => {
@@ -568,8 +647,13 @@ $("#form").addEventListener("submit", async (e) => {
   const now = Date.now();
   const data = { ...(old || { createdAt: now }), title, deadline, time, status, updatedAt: now };
   if (status === "done") data.completedAt = old?.status === "done" ? old.completedAt : now; else delete data.completedAt;
+  addSheetSub();
+  const subs = sheetSubs.map(s => ({ t: s.t.trim(), d: !!s.d })).filter(s => s.t);
+  if (subs.length) data.subtasks = subs; else delete data.subtasks;
   closeSheet();
-  try { await set(ref(db, path(id)), data); } catch (err) { toast(err.code || err.message); return; }
+  const slow = setTimeout(() => toast(t("syncErr"), null, null, 8000), 10000);
+  try { await set(ref(db, path(id)), data); } catch (err) { toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 8000); return; }
+  finally { clearTimeout(slow); }
 
   if (!calOp) return;
   if (!token) { if (calOp === "create") calFallback(data); return; }
@@ -687,9 +771,10 @@ $("#exportBtn").addEventListener("click", async () => {
   if (!list.length) { toast(t("nothingExport")); return; }
   try { if (!window.XLSX) await loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"); }
   catch { toast("Excel library failed to load"); return; }
-  const rows = list.map(x => [x.title, x.deadline, x.time || DEFAULT_TIME, t(x.status), stamp(x.createdAt), stamp(x.completedAt)]);
+  const rows = list.map(x => [x.title, x.deadline, x.time || DEFAULT_TIME, t(x.status), stamp(x.createdAt), stamp(x.completedAt),
+    subEntries(x).map(([, s]) => (s.d ? "✓ " : "☐ ") + s.t).join("\n")]);
   const ws = XLSX.utils.aoa_to_sheet([t("cols"), ...rows]);
-  ws["!cols"] = [{ wch: 44 }, { wch: 12 }, { wch: 13 }, { wch: 14 }, { wch: 17 }, { wch: 17 }];
+  ws["!cols"] = [{ wch: 44 }, { wch: 12 }, { wch: 13 }, { wch: 14 }, { wch: 17 }, { wch: 17 }, { wch: 44 }];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, "Tasks");
   XLSX.writeFile(wb, `tasks-${todayStr()}.xlsx`);
