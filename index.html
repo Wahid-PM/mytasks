@@ -997,7 +997,9 @@ async function rowCalendar(id) {
 
 /* email via the user's own Gmail */
 const b64 = (str) => { const b = new TextEncoder().encode(str); let s = ""; b.forEach(c => s += String.fromCharCode(c)); return btoa(s); };
-const appLink = () => location.origin + location.pathname;
+// Your live website — the link used in emails (always points here, wherever the email was sent from)
+const APP_URL = "https://wahid-pm.github.io/mytasks/";
+const appLink = () => APP_URL;
 const whenText = (x) => `${fmtDate(x.deadline, { day: "numeric", month: "long", year: "numeric" })}, ${fmtTime(x.time)} (GMT+6)`;
 
 async function gmailSend(toList, x, token) {
@@ -1011,15 +1013,28 @@ async function gmailSend(toList, x, token) {
   </div>
   <p style="margin:20px 0 8px"><a href="${esc(appLink())}" style="background:#0F172A;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:600;display:inline-block">${esc(t("openApp"))}</a>
   &nbsp;&nbsp;<a href="${esc(calUrl(x))}" style="color:#4F46E5;font-weight:600;text-decoration:none">${esc(t("addCal"))}</a></p>
+  <p style="font-size:13px;color:#475569;margin:14px 0 0">${esc(t("openApp"))}: <a href="${esc(appLink())}" style="color:#4F46E5">${esc(appLink())}</a></p>
   <p style="font-size:12px;color:#94A3B8;margin-top:16px">${esc(t("emailFoot"))}</p></div>`;
+  const text = `${t("emailHi", myName())}\n\n${x.title}\n${t("deadline")}: ${whenText(x)}\n${subs.map(s => "- " + s).join("\n")}\n\n${t("openApp")}: ${appLink()}\n${t("addCal")}: ${calUrl(x)}\n\n${t("emailFoot")}`;
+  const wrap = (str) => b64(str).replace(/.{76}/g, "$&\r\n");
+  const bd = "pl_" + Date.now().toString(36);
   const mime = [
     `To: ${toList.join(", ")}`,
     `Subject: =?UTF-8?B?${b64(t("emailSub", myName(), x.title))}?=`,
     "MIME-Version: 1.0",
+    `Content-Type: multipart/alternative; boundary="${bd}"`,
+    "",
+    `--${bd}`,
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    wrap(text),
+    `--${bd}`,
     "Content-Type: text/html; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
     "",
-    b64(html).replace(/.{76}/g, "$&\r\n")
+    wrap(html),
+    `--${bd}--`
   ].join("\r\n");
   const raw = b64(mime).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
@@ -1145,3 +1160,4 @@ applyLang();
 </script>
 </body>
 </html>
+
