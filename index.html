@@ -23,7 +23,8 @@ html[lang=bn]{--font:'Hind Siliguri','Inter',system-ui,sans-serif}
 html[lang=en]{--font:'Inter','Hind Siliguri',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;min-height:100dvh;font-size:15px}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+#pNew::-webkit-calendar-picker-indicator{display:none!important}
 button{cursor:pointer}
 svg{display:block}
 i[data-ic]{display:contents}
@@ -70,7 +71,37 @@ i[data-ic]{display:contents}
 .menu button{width:100%;border:0;background:none;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:500;color:var(--red)}
 .menu button:hover{background:#FDF0F0}
 .menu svg{width:18px;height:18px}
-@media(max-width:440px){.brand-name{display:none}.seg button{padding:0 10px}}
+@media(max-width:440px){.brand{display:none}.seg{margin-right:auto}.seg button{padding:0 10px}}
+.bellwrap{position:relative}
+.badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+.notif-panel{position:absolute;right:0;top:46px;width:340px;max-height:65vh;overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.16);border:1px solid var(--line);padding:6px;z-index:40;animation:fade .15s}
+@media(max-width:520px){.notif-panel{position:fixed;left:12px;right:12px;top:62px;width:auto}}
+.np-head{font-size:13px;font-weight:600;color:var(--ink2);padding:8px 10px 6px}
+.np-item{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;padding:10px;border-radius:12px}
+.np-item:hover{background:var(--soft)}
+.np-item.unread{background:#F1F0FF}
+.np-item .av{width:34px;height:34px;margin:0;border:0;font-size:13px}
+.np-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+.np-text{font-size:13.5px;font-weight:500;line-height:1.35}
+.np-title{font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-time{font-size:11.5px;color:var(--muted)}
+.np-empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:13.5px}
+.avs{display:flex;align-items:center}
+.av{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#fff;border:2px solid #fff;margin-left:-6px;overflow:hidden;flex:none;background:#CBD5E1}
+.avs .av:first-child{margin-left:0}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.more{background:#E2E8F0;color:var(--ink2);font-size:9.5px}
+.pp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pp-chips:empty{display:none}
+.pp{display:flex;align-items:center;gap:6px;height:32px;padding:0 2px 0 4px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:500;max-width:100%}
+.pp:not(:has(button)){padding-right:10px}
+.pp .av{margin:0;width:24px;height:24px;border:0;font-size:11px}
+.pp>span:not(.av){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp button{border:0;background:none;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);border-radius:50%;flex:none}
+.pp button svg{width:14px;height:14px}
+#fPeopleAdd{margin-top:8px}
+.f-title:disabled,.field input:disabled{opacity:1;-webkit-text-fill-color:currentColor;color:var(--ink)}
+.field:has(input:disabled){opacity:.75}
 
 main{max-width:760px;margin:auto;padding:4px 16px calc(110px + env(safe-area-inset-bottom))}
 
@@ -119,7 +150,7 @@ main{max-width:760px;margin:auto;padding:4px 16px calc(110px + env(safe-area-ins
 .t-title{font-weight:600;font-size:15px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .task.done .t-title{color:var(--ink2);text-decoration:line-through;text-decoration-color:rgba(15,23,42,.25)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--ink2)}
-.meta span{display:flex;align-items:center;gap:4px}
+.meta>span{display:flex;align-items:center;gap:4px}
 .meta svg{width:13px;height:13px;opacity:.7}
 .rel{font-weight:600}
 .rel.over{color:var(--red)}
@@ -248,6 +279,10 @@ dialog::backdrop{background:rgba(15,23,42,.32);backdrop-filter:blur(2px)}
       <button data-view="tasks" class="on"><i data-ic="list"></i><span data-t="tasks"></span></button>
       <button data-view="dash"><i data-ic="chart"></i><span data-t="dash"></span></button>
     </nav>
+    <div class="bellwrap">
+      <button class="icon-btn" id="bellBtn" data-ta="notifs"><i data-ic="bell"></i><span class="badge hidden" id="bellBadge"></span></button>
+      <div class="notif-panel hidden" id="notifPanel"></div>
+    </div>
     <button class="lang" data-lang></button>
     <div class="me">
       <button class="avatar" id="avatar"></button>
@@ -292,12 +327,14 @@ dialog::backdrop{background:rgba(15,23,42,.32);backdrop-filter:blur(2px)}
       <div class="se-list" id="fSubList"></div>
       <div class="se-add"><i data-ic="listChecks"></i><input id="subNew" data-tp="subPh" maxlength="200" autocomplete="off" enterkeyhint="enter"><button type="button" class="se-plus" id="subAdd" data-ta="subPh"><i data-ic="plus"></i></button></div>
     </div>
+    <div class="pp-chips" id="fPeople"></div>
+    <div class="se-add" id="fPeopleAdd"><i data-ic="userPlus"></i><input id="pNew" type="email" inputmode="email" list="peopleList" data-tp="tagPh" autocomplete="off" enterkeyhint="enter"><button type="button" class="se-plus" id="pAdd" data-ta="tagPh"><i data-ic="plus"></i></button></div>
     <div class="row2">
       <label class="field"><i data-ic="cal"></i><input type="date" id="fDate"></label>
       <label class="field"><i data-ic="clock"></i><input type="time" id="fTime"></label>
     </div>
     <div class="st-grid" id="fStatus"></div>
-    <label class="switch-row"><i data-ic="bell"></i><span data-t="gcal"></span><input type="checkbox" class="sw" id="fCal"></label>
+    <label class="switch-row" id="calRow"><i data-ic="bell"></i><span data-t="gcal"></span><input type="checkbox" class="sw" id="fCal"></label>
     <div class="actions">
       <button type="button" class="btn del hidden" id="delBtn" data-ta="del"><i data-ic="trash"></i></button>
       <button type="submit" class="btn primary" data-t="save"></button>
@@ -305,6 +342,7 @@ dialog::backdrop{background:rgba(15,23,42,.32);backdrop-filter:blur(2px)}
   </form>
 </dialog>
 
+<datalist id="peopleList"></datalist>
 <div id="toast" class="toast hidden"></div>
 
 <script type="module">
@@ -336,7 +374,9 @@ const TZ_OFF = 6 * 3600e3;               // GMT+6 (Asia/Dhaka)
 const DEFAULT_TIME = "10:00";
 const STATUSES = ["todo", "progress", "hold", "done"];
 const DEFAULT_FILTER = ["todo", "progress"];
-const CAL_SCOPE = "https://www.googleapis.com/auth/calendar.events";
+const SCOPES = ["https://www.googleapis.com/auth/calendar.events", "https://www.googleapis.com/auth/gmail.send"];
+const EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const AV_COLORS = ["#6366F1", "#F59E0B", "#22A06B", "#E5484D", "#0EA5E9", "#A855F7", "#14B8A6", "#F97316"];
 
 const I18N = {
   bn: {
@@ -352,8 +392,15 @@ const I18N = {
     calFail:"ক্যালেন্ডারে যোগ হয়নি", openCal:"নিজে যোগ করুন", dueNow:"ডেডলাইন এখন",
     nothingExport:"এক্সপোর্ট করার মতো কাজ নেই", authErr:"লগইন হয়নি", dbErr:"ডেটা লোড হয়নি",
     syncErr:"সার্ভারে সংরক্ষণ হচ্ছে না — ইন্টারনেট/ডেটাবেস দেখুন",
-    subPh:"সাবটাস্ক যোগ করুন",
-    cols:["কাজ","ডেডলাইন","সময় (GMT+6)","অবস্থা","তৈরি","সম্পন্ন হয়েছে","সাবটাস্ক"]
+    subPh:"সাবটাস্ক যোগ করুন", tagPh:"Gmail দিয়ে ট্যাগ করুন",
+    notifs:"নোটিফিকেশন", noNotif:"কোনো নোটিফিকেশন নেই",
+    nAssign:n=>`${n} আপনাকে একটি কাজ দিয়েছেন`, nStatus:(n,s)=>`${n} অবস্থা বদলেছেন → ${s}`,
+    mailSent:"ইমেইল পাঠানো হয়েছে", mailFail:"ইমেইল পাঠানো যায়নি", sendMail:"নিজে পাঠান",
+    badEmail:"সঠিক ইমেইল ঠিকানা দিন", gone:"কাজটি আর পাওয়া যাচ্ছে না",
+    emailSub:(n,ti)=>`${n} আপনাকে একটি কাজ দিয়েছেন: ${ti}`, emailHi:n=>`${n} আপনাকে প্ল্যানারে একটি কাজ দিয়েছেন।`,
+    deadline:"ডেডলাইন", openApp:"প্ল্যানার খুলুন", addCal:"Google ক্যালেন্ডারে যোগ করুন",
+    emailFoot:"এই Gmail দিয়ে প্ল্যানারে লগইন করলে কাজটি আপনার তালিকায় দেখবেন এবং আপডেট করতে পারবেন।",
+    cols:["কাজ","ডেডলাইন","সময় (GMT+6)","অবস্থা","তৈরি","সম্পন্ন হয়েছে","সাবটাস্ক","ট্যাগ"]
   },
   en: {
     app:"Planner", tagline:"Plan it. Track it. Finish on time.", login:"Continue with Google",
@@ -368,8 +415,15 @@ const I18N = {
     calFail:"Couldn't add to Calendar", openCal:"Add manually", dueNow:"Deadline now",
     nothingExport:"Nothing to export", authErr:"Sign-in failed", dbErr:"Couldn't load data",
     syncErr:"Not saving to server — check internet/database",
-    subPh:"Add subtask",
-    cols:["Task","Deadline","Time (GMT+6)","Status","Created","Completed on","Subtasks"]
+    subPh:"Add subtask", tagPh:"Tag by Gmail",
+    notifs:"Notifications", noNotif:"No notifications",
+    nAssign:n=>`${n} assigned you a task`, nStatus:(n,s)=>`${n} changed status → ${s}`,
+    mailSent:"Email sent", mailFail:"Couldn't send email", sendMail:"Send manually",
+    badEmail:"Enter a valid email address", gone:"This task is no longer available",
+    emailSub:(n,ti)=>`${n} assigned you a task: ${ti}`, emailHi:n=>`${n} assigned you a task in Planner.`,
+    deadline:"Deadline", openApp:"Open Planner", addCal:"Add to Google Calendar",
+    emailFoot:"Sign in to Planner with this Gmail to see this task in your list and update it.",
+    cols:["Task","Deadline","Time (GMT+6)","Status","Created","Completed on","Subtasks","Tagged"]
   }
 };
 
@@ -389,6 +443,7 @@ const ICONS = {
   listChecks:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
   chev:'<path d="m6 9 6 6 6-6"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  userPlus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>'
 };
 const GOOGLE_SVG = '<svg viewBox="0 0 48 48" width="20" height="20"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
@@ -397,12 +452,19 @@ const ic = (n) => n === "google" ? GOOGLE_SVG :
 
 /* ================= State ================= */
 let lang = localStorage.getItem("lang") || "bn";
-let user = null, tasks = {}, unsubTasks = null;
+let user = null, myEk = "";
+let tasks = {};            // my own tasks  { tid: data }
+let shared = {};           // tasks others assigned to me { "s~owner~tid": {o, t, data} }
+let profiles = {};         // app users { emailKey: {n, e, p} }
+let notifs = [];
+let unsubs = [], sharedSubs = {};
+let notifInit = false, panelUnread = new Set();
+const seenN = new Set();
 let filter = new Set(DEFAULT_FILTER);
 let view = "tasks";
-let editingId = null, sheetStatus = "todo", sheetSubs = [];
+let editingId = null, sheetStatus = "todo", sheetSubs = [], sheetPeople = [];
 let range = null; // set at boot (current month)
-let calTok = (() => { try { return JSON.parse(sessionStorage.getItem("calTok") || "null"); } catch { return null; } })();
+let gTok = (() => { try { return JSON.parse(sessionStorage.getItem("gTok") || "null"); } catch { return null; } })();
 
 /* ================= Helpers ================= */
 const $ = (s) => document.querySelector(s);
@@ -418,8 +480,46 @@ const fmtDate = (d, o = { day: "numeric", month: "short" }) => new Intl.DateTime
 const fmtTime = (hm) => { const [h, m] = (hm || DEFAULT_TIME).split(":").map(Number); return new Intl.DateTimeFormat(loc(), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(new Date(Date.UTC(2000, 0, 1, h, m))); };
 const stamp = (ms) => ms ? new Date(ms + TZ_OFF).toISOString().slice(0, 16).replace("T", " ") : "";
 const tint = (s) => `--tint:var(--${s}-bg);--c:var(--${s})`;
-const path = (id = "") => `users/${user.uid}/tasks${id ? "/" + id : ""}`;
-const allTasks = () => Object.entries(tasks).map(([id, v]) => ({ id, ...v }));
+const ek = (e) => String(e || "").trim().toLowerCase().replace(/\./g, ",");   // email → database key
+const myEmail = () => (user?.email || "").toLowerCase();
+const myName = () => user?.displayName || myEmail();
+const ownPath = (id = "") => `users/${user.uid}/tasks${id ? "/" + id : ""}`;
+const assignedKey = (email, tid) => `assigned/${ek(email)}/${user.uid}~${tid}`;
+const warn = (e) => console.warn(e);
+
+function getTask(id) {
+  if (!id) return null;
+  if (id.startsWith("s~")) {
+    const s = shared[id]; if (!s) return null;
+    return { id, ...s.data, _own: false, _o: s.o, _t: s.t, _path: `users/${s.o}/tasks/${s.t}` };
+  }
+  const d = tasks[id]; if (!d) return null;
+  return { id, ...d, _own: true, _o: user.uid, _t: id, _path: ownPath(id) };
+}
+const allTasks = () => [...Object.keys(tasks), ...Object.keys(shared)].map(getTask).filter(Boolean);
+const clean = (x) => { const { id, _own, _o, _t, _path, ...d } = x; return d; };
+const subEntries = (x) => Object.entries(x.subtasks || {}).filter(([, s]) => s && s.t);
+const people = (x) => [...new Set([x._own ? myEmail() : (x.ownerEmail || ""), ...Object.values(x.assignees || {})].filter(Boolean))];
+const others = (x) => people(x).filter(e => e !== myEmail());
+const nameOf = (e) => profiles[ek(e)]?.n || (e === myEmail() ? myName() : e.split("@")[0]);
+
+function avatarRaw(name, photo, seed) {
+  const n = String(name || "?").trim();
+  let ini = (n[0] || "?").toUpperCase(); if (!/[\p{L}\p{N}]/u.test(ini)) ini = "?";
+  const col = AV_COLORS[[...String(seed || n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AV_COLORS.length];
+  return photo
+    ? `<span class="av" style="background:${col}" title="${esc(n)}"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>`
+    : `<span class="av" style="background:${col}" title="${esc(n)}">${esc(ini)}</span>`;
+}
+const avatar = (email) => avatarRaw(nameOf(email), profiles[ek(email)]?.p || (email === myEmail() ? user.photoURL : ""), email);
+
+function ago(ms) {
+  const s = (ms - Date.now()) / 1000, a = Math.abs(s), r = new Intl.RelativeTimeFormat(loc(), { numeric: "auto" });
+  if (a < 60) return r.format(Math.round(s), "second");
+  if (a < 3600) return r.format(Math.round(s / 60), "minute");
+  if (a < 86400) return r.format(Math.round(s / 3600), "hour");
+  return r.format(Math.round(s / 86400), "day");
+}
 
 function monthRange() {
   const d = todayStr(); const [y, m] = d.split("-").map(Number);
@@ -435,6 +535,18 @@ function toast(msg, actionLabel, action, ms = 3500) {
   if (actionLabel) el.querySelector("button").onclick = () => { el.classList.add("hidden"); action(); };
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
 }
+const dbErr = (err) => toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 15000);
+
+function ping() {
+  try { navigator.vibrate?.([200, 100, 200]); } catch {}
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.15, ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + d + .2); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + .2); });
+  } catch {}
+}
+function sysNotify(title, body) {
+  if ("Notification" in window && Notification.permission === "granted") { try { new Notification(title, { body, tag: title + body }); } catch {} }
+}
 
 /* ================= i18n ================= */
 function applyLang() {
@@ -446,7 +558,7 @@ function applyLang() {
   document.querySelectorAll("[data-lang]").forEach(el => el.textContent = lang === "bn" ? "EN" : "বাং");
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
-  lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("lang", lang); applyLang(); render();
+  lang = lang === "bn" ? "en" : "bn"; localStorage.setItem("lang", lang); applyLang(); render(); renderBell();
 }));
 
 /* ================= Auth ================= */
@@ -463,21 +575,97 @@ $("#googleBtn").addEventListener("click", async () => {
 onAuthStateChanged(auth, (u) => {
   user = u;
   $("#splash").classList.add("hidden");
-  if (unsubTasks) { unsubTasks(); unsubTasks = null; }
-  if (!u) { tasks = {}; $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); return; }
+  unsubs.forEach(f => f()); unsubs = [];
+  Object.values(sharedSubs).forEach(f => f()); sharedSubs = {};
+  tasks = {}; shared = {}; notifs = []; notifInit = false; seenN.clear();
+  if (!u) { $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); return; }
+  myEk = ek(u.email);
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
   const av = $("#avatar"), initial = (u.displayName || u.email || "?").trim()[0].toUpperCase();
   av.innerHTML = u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : esc(initial);
   const img = av.querySelector("img"); if (img) img.onerror = () => { av.textContent = initial; };
   $("#meName").textContent = u.displayName || ""; $("#meEmail").textContent = u.email || "";
-  render();
-  unsubTasks = onValue(ref(db, path()), (snap) => { tasks = snap.val() || {}; render(); checkDue(); },
-    (err) => toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 15000));
+  render(); renderBell();
+
+  // my public profile (so others can find & tag me)
+  set(ref(db, `profiles/${myEk}`), { n: u.displayName || myEmail(), e: myEmail(), p: u.photoURL || "" }).catch(warn);
+
+  unsubs.push(onValue(ref(db, ownPath()), (snap) => { tasks = snap.val() || {}; render(); checkDue(); }, dbErr));
+  unsubs.push(onValue(ref(db, `assigned/${myEk}`), onAssigned, dbErr));
+  unsubs.push(onValue(ref(db, `inbox/${myEk}`), onInbox, dbErr));
+  unsubs.push(onValue(ref(db, "profiles"), (snap) => { profiles = snap.val() || {}; renderPeopleList(); render(); }, warn));
 });
 
-$("#avatar").addEventListener("click", (e) => { e.stopPropagation(); $("#menu").classList.toggle("hidden"); });
-document.addEventListener("click", (e) => { if (!e.target.closest(".me")) $("#menu").classList.add("hidden"); });
-$("#logoutBtn").addEventListener("click", () => { calTok = null; sessionStorage.removeItem("calTok"); $("#menu").classList.add("hidden"); signOut(auth); });
+$("#avatar").addEventListener("click", (e) => { e.stopPropagation(); $("#notifPanel").classList.add("hidden"); $("#menu").classList.toggle("hidden"); });
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".me")) $("#menu").classList.add("hidden");
+  if (!e.target.closest(".bellwrap")) $("#notifPanel").classList.add("hidden");
+});
+$("#logoutBtn").addEventListener("click", () => { gTok = null; sessionStorage.removeItem("gTok"); $("#menu").classList.add("hidden"); signOut(auth); });
+
+/* ================= Shared tasks (assigned to me) ================= */
+function onAssigned(snap) {
+  const v = snap.val() || {};
+  const want = {};
+  for (const k in v) { const a = v[k]; if (a?.o && a?.t && a.o !== user.uid) want[`s~${a.o}~${a.t}`] = a; }
+  for (const id of Object.keys(sharedSubs)) if (!want[id]) { sharedSubs[id](); delete sharedSubs[id]; delete shared[id]; }
+  for (const [id, a] of Object.entries(want)) {
+    if (sharedSubs[id]) continue;
+    sharedSubs[id] = onValue(ref(db, `users/${a.o}/tasks/${a.t}`),
+      (s) => { const d = s.val(); if (d) shared[id] = { o: a.o, t: a.t, data: d }; else delete shared[id]; render(); checkDue(); },
+      () => { delete shared[id]; render(); });
+  }
+  render();
+}
+
+/* ================= Notifications (in-app inbox) ================= */
+function notify(email, payload) {
+  if (!email || email === myEmail()) return;
+  push(ref(db, `inbox/${ek(email)}`), { u: user.uid, n: myName(), p: user.photoURL || "", at: Date.now(), r: false, ...payload }).catch(warn);
+}
+const notifyOthers = (x, extra) => others(x).forEach(e => notify(e, { ti: x.title, o: x._o, t: x._t, ...extra }));
+const notifText = (n) => n.ty === "assign" ? t("nAssign", n.n) : t("nStatus", n.n, t(n.s));
+
+function onInbox(snap) {
+  const v = snap.val() || {};
+  notifs = Object.entries(v).map(([id, n]) => ({ id, ...n })).sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (notifInit) notifs.filter(n => !seenN.has(n.id) && !n.r).forEach(n => {
+    toast(`🔔 ${notifText(n)} — ${n.ti}`, null, null, 7000); ping(); sysNotify(notifText(n), n.ti);
+  });
+  notifs.forEach(n => seenN.add(n.id)); notifInit = true;
+  notifs.slice(50).forEach(n => remove(ref(db, `inbox/${myEk}/${n.id}`)).catch(warn));   // keep latest 50
+  renderBell();
+}
+function renderBell() {
+  const unread = notifs.filter(n => !n.r).length, b = $("#bellBadge");
+  b.textContent = unread > 9 ? "9+" : num(unread); b.classList.toggle("hidden", !unread);
+  if (!$("#notifPanel").classList.contains("hidden")) renderPanel();
+}
+function renderPanel() {
+  $("#notifPanel").innerHTML = `<div class="np-head">${t("notifs")}</div>` + (notifs.length
+    ? notifs.slice(0, 30).map(n => `<button class="np-item ${panelUnread.has(n.id) ? "unread" : ""}" data-n="${n.id}">${avatarRaw(n.n, n.p, n.n)}<span class="np-body"><span class="np-text">${esc(notifText(n))}</span><span class="np-title">${esc(n.ti)}</span><span class="np-time">${ago(n.at)}</span></span></button>`).join("")
+    : `<div class="np-empty">${t("noNotif")}</div>`);
+}
+$("#bellBtn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  $("#menu").classList.add("hidden");
+  const p = $("#notifPanel"), opening = p.classList.contains("hidden");
+  if (!opening) { p.classList.add("hidden"); return; }
+  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
+  panelUnread = new Set(notifs.filter(n => !n.r).map(n => n.id));
+  renderPanel(); p.classList.remove("hidden");
+  const upd = {}; panelUnread.forEach(id => upd[`${id}/r`] = true);
+  if (panelUnread.size) update(ref(db, `inbox/${myEk}`), upd).catch(warn);
+});
+$("#notifPanel").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-n]"); if (!b) return;
+  const n = notifs.find(x => x.id === b.dataset.n); if (!n) return;
+  $("#notifPanel").classList.add("hidden");
+  const id = n.o === user.uid ? n.t : `s~${n.o}~${n.t}`;
+  if (!getTask(id)) { toast(t("gone")); return; }
+  if (view !== "tasks") document.querySelector('.seg [data-view="tasks"]').click();
+  openSheet(id);
+});
 
 /* ================= Navigation ================= */
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
@@ -527,28 +715,29 @@ function relLabel(x) {
   return `<span class="rel">${t("left", num(d))}</span>`;
 }
 
+const expanded = new Set();
 function renderList() {
   const list = visibleTasks();
   if (!list.length) { $("#list").innerHTML = `<div class="empty">${ic("inbox")}${t("empty")}</div>`; return; }
   $("#list").innerHTML = list.map(x => {
     const subs = subEntries(x), sd = subs.filter(([, s]) => s.d).length, open = expanded.has(x.id);
     const subBtn = subs.length ? `<button class="sub-toggle ${sd === subs.length ? "full" : ""} ${open ? "open" : ""}" data-subs>${ic("listChecks")}${num(sd)}/${num(subs.length)}${ic("chev")}</button>` : "";
+    const ot = others(x);
+    const avs = ot.length ? `<span class="avs">${ot.slice(0, 3).map(avatar).join("")}${ot.length > 3 ? `<span class="av more">+${num(ot.length - 3)}</span>` : ""}</span>` : "";
     return `
     <div class="task ${x.status}" style="${tint(x.status)}" data-id="${x.id}">
       <div class="main" data-edit role="button" tabindex="0">
         <div class="t-title">${esc(x.title)}</div>
-        <div class="meta"><span>${ic("cal")}${fmtDate(x.deadline)} · ${fmtTime(x.time)}</span>${relLabel(x)}${subBtn}</div>
+        <div class="meta"><span>${ic("cal")}${fmtDate(x.deadline)} · ${fmtTime(x.time)}</span>${relLabel(x)}${subBtn}${avs}</div>
       </div>
       <label class="pill"><span class="dot"></span><span class="lbl">${t(x.status)}</span>
         <select aria-label="status">${STATUSES.map(s => `<option value="${s}" ${s === x.status ? "selected" : ""}>${t(s)}</option>`).join("")}</select>
       </label>
-      <button class="cal-btn ${x.calEventId ? "on" : ""}" data-cal title="Google Calendar">${ic(x.calEventId ? "calCheck" : "cal")}</button>
+      ${x._own ? `<button class="cal-btn ${x.calEventId ? "on" : ""}" data-cal title="Google Calendar">${ic(x.calEventId ? "calCheck" : "cal")}</button>` : ""}
       ${subs.length && open ? `<div class="subs">${subs.map(([k, s]) => `<label class="sub ${s.d ? "on" : ""}"><input type="checkbox" class="ck" data-sub="${k}" ${s.d ? "checked" : ""}><span>${esc(s.t)}</span></label>`).join("")}</div>` : ""}
     </div>`;
   }).join("");
 }
-const subEntries = (x) => Object.entries(x.subtasks || {}).filter(([, s]) => s && s.t);
-const expanded = new Set();
 
 $("#list").addEventListener("click", (e) => {
   const row = e.target.closest(".task"); if (!row) return;
@@ -561,16 +750,17 @@ $("#list").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.matches("[data-edit]")) openSheet(e.target.closest(".task").dataset.id);
 });
 $("#list").addEventListener("change", (e) => {
+  const x = getTask(e.target.closest(".task")?.dataset.id); if (!x) return;
   if (e.target.matches(".ck[data-sub]")) {
-    const id = e.target.closest(".task").dataset.id, done = e.target.checked;
+    const done = e.target.checked;
     e.target.closest(".sub").classList.toggle("on", done);
-    update(ref(db, `${path(id)}/subtasks/${e.target.dataset.sub}`), { d: done }).catch(err => toast(err.code || err.message));
+    update(ref(db, `${x._path}/subtasks/${e.target.dataset.sub}`), { d: done }).catch(err => toast(err.code || err.message));
     return;
   }
   if (e.target.tagName !== "SELECT") return;
-  const id = e.target.closest(".task").dataset.id, status = e.target.value;
-  update(ref(db, path(id)), { status, updatedAt: Date.now(), completedAt: status === "done" ? Date.now() : null })
-    .catch(err => toast(err.code || err.message));
+  const status = e.target.value, now = Date.now();
+  update(ref(db, x._path), { status, updatedAt: now, completedAt: status === "done" ? now : null }).catch(err => toast(err.code || err.message));
+  if (status !== x.status) notifyOthers(x, { ty: "status", s: status });
 });
 
 /* ================= Task sheet ================= */
@@ -582,17 +772,21 @@ $("#fStatus").addEventListener("click", (e) => { const b = e.target.closest(".st
 
 function openSheet(id = null) {
   editingId = id;
-  const x = id ? tasks[id] : null;
+  const x = id ? getTask(id) : null;
+  const own = !x || x._own;
   $("#fTitle").value = x?.title || "";
   $("#fDate").value = x?.deadline || todayStr();
   $("#fTime").value = x?.time || DEFAULT_TIME;
+  ["#fTitle", "#fDate", "#fTime"].forEach(s => $(s).disabled = !own);
   sheetStatus = x?.status || "todo";
   sheetSubs = x ? subEntries(x).map(([, s]) => ({ t: s.t, d: !!s.d })) : [];
-  $("#subNew").value = "";
-  renderSheetSubs();
+  sheetPeople = x ? Object.values(x.assignees || {}) : [];
+  $("#subNew").value = ""; $("#pNew").value = "";
+  $("#fPeopleAdd").classList.toggle("hidden", !own);
+  $("#calRow").classList.toggle("hidden", !own);
   $("#fCal").checked = x ? !!x.calEventId : localStorage.getItem("gcal") !== "0";
-  $("#delBtn").classList.toggle("hidden", !id);
-  renderSheetStatus();
+  $("#delBtn").classList.toggle("hidden", !id || !own);
+  renderSheetSubs(); renderSheetPeople(); renderSheetStatus();
   sheet.showModal();
   fitTitle();
   if (!id) setTimeout(() => $("#fTitle").focus(), 60);
@@ -601,6 +795,7 @@ const closeSheet = () => sheet.close();
 const fitTitle = () => { const f = $("#fTitle"); f.style.height = "auto"; f.style.height = f.scrollHeight + "px"; };
 $("#fTitle").addEventListener("input", fitTitle);
 $("#fTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#form").requestSubmit(); } });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 
 /* subtasks inside the sheet */
 function renderSheetSubs() {
@@ -618,82 +813,148 @@ $("#fSubList").addEventListener("input", (e) => { if (e.target.matches(".se-text
 $("#fSubList").addEventListener("change", (e) => { if (e.target.matches(".ck")) sheetSubs[e.target.dataset.i].d = e.target.checked; });
 $("#fSubList").addEventListener("click", (e) => { const x = e.target.closest("[data-x]"); if (x) { sheetSubs.splice(+x.dataset.x, 1); renderSheetSubs(); } });
 $("#fSubList").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#subNew").focus(); } });
-sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
+
+/* people (tagging) inside the sheet */
+function renderSheetPeople() {
+  const x = editingId ? getTask(editingId) : null, own = !x || x._own;
+  const list = own ? sheetPeople : people(x);
+  $("#fPeople").innerHTML = list.map((e, i) => `<span class="pp">${avatar(e)}<span>${esc(nameOf(e))}</span>${own ? `<button type="button" data-px="${i}" aria-label="remove">${ic("x")}</button>` : ""}</span>`).join("");
+}
+function renderPeopleList() {
+  $("#peopleList").innerHTML = Object.values(profiles).filter(p => p?.e && p.e !== myEmail())
+    .map(p => `<option value="${esc(p.e)}">${esc(p.n || "")}</option>`).join("");
+}
+function addPerson() {
+  const parts = $("#pNew").value.split(/[\s,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (!parts.length) return true;
+  const bad = parts.filter(p => !EMAIL_RE.test(p));
+  parts.filter(p => EMAIL_RE.test(p) && p !== myEmail() && !sheetPeople.includes(p)).forEach(p => sheetPeople.push(p));
+  $("#pNew").value = bad.join(", "); renderSheetPeople();
+  if (bad.length) { toast(t("badEmail")); $("#pNew").focus(); return false; }
+  return true;
+}
+$("#pAdd").addEventListener("click", () => { addPerson(); $("#pNew").focus(); });
+$("#pNew").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addPerson(); } });
+$("#pNew").addEventListener("change", () => { if (EMAIL_RE.test($("#pNew").value.trim())) addPerson(); });
+$("#fPeople").addEventListener("click", (e) => { const b = e.target.closest("[data-px]"); if (b) { sheetPeople.splice(+b.dataset.px, 1); renderSheetPeople(); } });
 
 $("#fab").addEventListener("click", () => {
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
   openSheet();
 });
 
+/* save */
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const old = editingId ? getTask(editingId) : null;
+  if (old && !old._own) return saveAsAssignee(old);
+
   const title = $("#fTitle").value.trim();
   if (!title) { const f = $("#fTitle"); f.classList.remove("shake"); f.offsetWidth; f.classList.add("shake"); f.focus(); return; }
+  if (!addPerson()) return;
   const deadline = $("#fDate").value || todayStr();
   const time = $("#fTime").value || DEFAULT_TIME;
   const status = sheetStatus;
   const wantCal = $("#fCal").checked;
-  const old = editingId ? tasks[editingId] : null;
   const hadCal = !!old?.calEventId;
   const changed = old && (old.title !== title || old.deadline !== deadline || old.time !== time);
   const calOp = wantCal && !hadCal ? "create" : !wantCal && hadCal ? "delete" : wantCal && hadCal && changed ? "patch" : null;
   if (!editingId) localStorage.setItem("gcal", wantCal ? "1" : "0");
+  const oldPeople = Object.values(old?.assignees || {});
+  const added = sheetPeople.filter(p => !oldPeople.includes(p));
+  const removed = oldPeople.filter(p => !sheetPeople.includes(p));
 
-  // Calendar permission first, while we still have the click gesture (popup).
+  // Google permission (Calendar + Gmail) first, while we still have the click gesture for the popup.
   let token = null;
-  if (calOp) { try { token = await getCalToken(); } catch (err) { console.warn(err); } }
+  if (calOp || added.length) { try { token = await getGToken(); } catch (err) { warn(err); } }
 
-  const id = editingId || push(ref(db, path())).key;
+  const id = editingId || push(ref(db, ownPath())).key;
   const now = Date.now();
-  const data = { ...(old || { createdAt: now }), title, deadline, time, status, updatedAt: now };
+  const data = { ...(old ? clean(old) : { createdAt: now }), title, deadline, time, status, updatedAt: now };
   if (status === "done") data.completedAt = old?.status === "done" ? old.completedAt : now; else delete data.completedAt;
   addSheetSub();
   const subs = sheetSubs.map(s => ({ t: s.t.trim(), d: !!s.d })).filter(s => s.t);
   if (subs.length) data.subtasks = subs; else delete data.subtasks;
+  if (sheetPeople.length) {
+    data.assignees = Object.fromEntries(sheetPeople.map(p => [ek(p), p]));
+    data.ownerEmail = myEmail(); data.ownerName = myName();
+  } else delete data.assignees;
   closeSheet();
   const slow = setTimeout(() => toast(t("syncErr"), null, null, 8000), 10000);
-  try { await set(ref(db, path(id)), data); } catch (err) { toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 8000); return; }
+  try { await set(ref(db, ownPath(id)), data); } catch (err) { toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 8000); return; }
   finally { clearTimeout(slow); }
 
-  if (!calOp) return;
-  if (!token) { if (calOp === "create") calFallback(data); return; }
-  try {
-    if (calOp === "create") {
-      const ev = await calApi("POST", "", eventBody(data), token);
-      await update(ref(db, path(id)), { calEventId: ev.id, calLink: ev.htmlLink });
-      toast(t("calAdded"));
-    } else if (calOp === "patch") {
-      await calApi("PATCH", "/" + old.calEventId, eventBody(data), token);
-    } else {
-      await calApi("DELETE", "/" + old.calEventId, null, token).catch(() => {});
-      await update(ref(db, path(id)), { calEventId: null, calLink: null });
-    }
-  } catch (err) { console.warn(err); calOp === "create" ? calFallback(data) : toast(t("calFail")); }
+  // sharing: index + in-app notifications
+  added.forEach(p => { set(ref(db, assignedKey(p, id)), { o: user.uid, t: id }).catch(warn); notify(p, { ty: "assign", ti: title, o: user.uid, t: id }); });
+  removed.forEach(p => remove(ref(db, assignedKey(p, id))).catch(warn));
+  if (old && old.status !== status) sheetPeople.filter(p => !added.includes(p)).forEach(p => notify(p, { ty: "status", s: status, ti: title, o: user.uid, t: id }));
+
+  const msgs = []; let fallback = null;
+  if (added.length) {
+    if (token) { try { await gmailSend(added, data, token); msgs.push(t("mailSent")); } catch (err) { warn(err); fallback = () => mailFallback(added, data); } }
+    else fallback = () => mailFallback(added, data);
+  }
+  if (calOp) {
+    if (!token) { if (calOp === "create") fallback ||= () => calFallback(data); }
+    else try {
+      if (calOp === "create") {
+        const ev = await calApi("POST", "", eventBody(data), token);
+        await update(ref(db, ownPath(id)), { calEventId: ev.id, calLink: ev.htmlLink });
+        msgs.push(t("calAdded"));
+      } else if (calOp === "patch") {
+        await calApi("PATCH", "/" + old.calEventId, eventBody(data), token);
+      } else {
+        await calApi("DELETE", "/" + old.calEventId, null, token).catch(() => {});
+        await update(ref(db, ownPath(id)), { calEventId: null, calLink: null });
+      }
+    } catch (err) { warn(err); fallback ||= () => calOp === "create" ? calFallback(data) : toast(t("calFail")); }
+  }
+  if (fallback) fallback(); else if (msgs.length) toast(msgs.join(" · "));
 });
+
+async function saveAsAssignee(x) {
+  const status = sheetStatus, now = Date.now();
+  addSheetSub();
+  const subs = sheetSubs.map(s => ({ t: s.t.trim(), d: !!s.d })).filter(s => s.t);
+  closeSheet();
+  try {
+    await update(ref(db, x._path), {
+      status, subtasks: subs.length ? subs : null, updatedAt: now,
+      completedAt: status === "done" ? (x.status === "done" ? x.completedAt || now : now) : null
+    });
+  } catch (err) { toast(`${t("dbErr")} · ${err.code || err.message}`, null, null, 8000); return; }
+  if (status !== x.status) notifyOthers(x, { ty: "status", s: status });
+}
 
 $("#delBtn").addEventListener("click", async () => {
-  const id = editingId, data = { ...tasks[id] };
+  const x = getTask(editingId); if (!x || !x._own) return;
+  const id = x.id, data = clean(x), ppl = Object.values(data.assignees || {});
   closeSheet();
-  await remove(ref(db, path(id))).catch(err => toast(err.code || err.message));
-  if (data.calEventId && calTok && calTok.exp > Date.now()) {
-    calApi("DELETE", "/" + data.calEventId, null, calTok.token).then(() => { delete data.calEventId; delete data.calLink; }).catch(() => {});
+  await remove(ref(db, ownPath(id))).catch(err => toast(err.code || err.message));
+  ppl.forEach(p => remove(ref(db, assignedKey(p, id))).catch(warn));
+  if (data.calEventId && gTok && gTok.exp > Date.now()) {
+    calApi("DELETE", "/" + data.calEventId, null, gTok.token).then(() => { delete data.calEventId; delete data.calLink; }).catch(() => {});
   }
-  toast(t("deleted"), t("undo"), () => set(ref(db, path(id)), data), 5000);
+  toast(t("deleted"), t("undo"), async () => {
+    await set(ref(db, ownPath(id)), data);
+    ppl.forEach(p => set(ref(db, assignedKey(p, id)), { o: user.uid, t: id }).catch(warn));
+  }, 5000);
 });
 
-/* ================= Google Calendar ================= */
-async function getCalToken() {
-  if (calTok && calTok.exp > Date.now()) return calTok.token;
+/* ================= Google (Calendar + Gmail) ================= */
+async function getGToken() {
+  if (gTok && gTok.exp > Date.now()) return gTok.token;
   const p = new GoogleAuthProvider();
-  p.addScope(CAL_SCOPE);
+  SCOPES.forEach(s => p.addScope(s));
   p.setCustomParameters({ login_hint: user.email || "" });
   const res = await reauthenticateWithPopup(auth.currentUser, p);
   const cred = GoogleAuthProvider.credentialFromResult(res);
-  if (!cred?.accessToken) throw new Error("No calendar token");
-  calTok = { token: cred.accessToken, exp: Date.now() + 50 * 60e3 };
-  sessionStorage.setItem("calTok", JSON.stringify(calTok));
-  return calTok.token;
+  if (!cred?.accessToken) throw new Error("No Google token");
+  gTok = { token: cred.accessToken, exp: Date.now() + 50 * 60e3 };
+  sessionStorage.setItem("gTok", JSON.stringify(gTok));
+  return gTok.token;
 }
+const clearTok = () => { gTok = null; sessionStorage.removeItem("gTok"); };
 
 async function calApi(method, sub, body, token) {
   const r = await fetch("https://www.googleapis.com/calendar/v3/calendars/primary/events" + sub, {
@@ -701,7 +962,7 @@ async function calApi(method, sub, body, token) {
     headers: { Authorization: "Bearer " + token, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined
   });
-  if (r.status === 401) { calTok = null; sessionStorage.removeItem("calTok"); }
+  if (r.status === 401) clearTok();
   if (!r.ok) throw new Error("Calendar " + r.status);
   return r.status === 204 ? null : r.json();
 }
@@ -715,48 +976,75 @@ function eventBody(x) {
     reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 0 }] }
   };
 }
-
-function calFallback(x) {
+function calUrl(x) {
   const f = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const s = dueAt(x);
-  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.title)}&dates=${f(s)}/${f(s + 30 * 60e3)}`;
-  toast(t("calFail"), t("openCal"), () => window.open(url, "_blank"), 8000);
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.title)}&dates=${f(s)}/${f(s + 30 * 60e3)}`;
 }
+const calFallback = (x) => toast(t("calFail"), t("openCal"), () => window.open(calUrl(x), "_blank"), 8000);
 
 async function rowCalendar(id) {
-  const x = tasks[id]; if (!x) return;
+  const x = getTask(id); if (!x || !x._own) return;
   if (x.calLink) { window.open(x.calLink, "_blank"); return; }
   let token;
-  try { token = await getCalToken(); } catch { calFallback(x); return; }
+  try { token = await getGToken(); } catch { calFallback(x); return; }
   try {
     const ev = await calApi("POST", "", eventBody(x), token);
-    await update(ref(db, path(id)), { calEventId: ev.id, calLink: ev.htmlLink });
+    await update(ref(db, x._path), { calEventId: ev.id, calLink: ev.htmlLink });
     toast(t("calAdded"));
   } catch { calFallback(x); }
+}
+
+/* email via the user's own Gmail */
+const b64 = (str) => { const b = new TextEncoder().encode(str); let s = ""; b.forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+const appLink = () => location.origin + location.pathname;
+const whenText = (x) => `${fmtDate(x.deadline, { day: "numeric", month: "long", year: "numeric" })}, ${fmtTime(x.time)} (GMT+6)`;
+
+async function gmailSend(toList, x, token) {
+  const subs = subEntries(x).map(([, s]) => s.t);
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:auto;padding:24px;color:#0F172A">
+  <p style="margin:0 0 16px;font-size:15px;color:#475569">${esc(t("emailHi", myName()))}</p>
+  <div style="border:1px solid #E7EAF0;border-radius:14px;padding:18px 20px">
+    <div style="font-size:18px;font-weight:700;margin-bottom:8px">${esc(x.title)}</div>
+    <div style="font-size:14px;color:#475569">${esc(t("deadline"))}: <b>${esc(whenText(x))}</b></div>
+    ${subs.length ? `<ul style="margin:12px 0 0;padding-left:18px;font-size:14px;color:#334155">${subs.map(s => `<li style="margin:3px 0">${esc(s)}</li>`).join("")}</ul>` : ""}
+  </div>
+  <p style="margin:20px 0 8px"><a href="${esc(appLink())}" style="background:#0F172A;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:600;display:inline-block">${esc(t("openApp"))}</a>
+  &nbsp;&nbsp;<a href="${esc(calUrl(x))}" style="color:#4F46E5;font-weight:600;text-decoration:none">${esc(t("addCal"))}</a></p>
+  <p style="font-size:12px;color:#94A3B8;margin-top:16px">${esc(t("emailFoot"))}</p></div>`;
+  const mime = [
+    `To: ${toList.join(", ")}`,
+    `Subject: =?UTF-8?B?${b64(t("emailSub", myName(), x.title))}?=`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/html; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    b64(html).replace(/.{76}/g, "$&\r\n")
+  ].join("\r\n");
+  const raw = b64(mime).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ raw })
+  });
+  if (r.status === 401) clearTok();
+  if (!r.ok) throw new Error("Gmail " + r.status);
+}
+function mailFallback(toList, x) {
+  const body = `${t("emailHi", myName())}\n\n${x.title}\n${t("deadline")}: ${whenText(x)}\n\n${t("openApp")}: ${appLink()}`;
+  const url = `mailto:${toList.join(",")}?subject=${encodeURIComponent(t("emailSub", myName(), x.title))}&body=${encodeURIComponent(body)}`;
+  toast(t("mailFail"), t("sendMail"), () => { location.href = url; }, 10000);
 }
 
 /* ================= In-app deadline alerts (while app is open) ================= */
 function checkDue() {
   const now = Date.now();
-  for (const [id, x] of Object.entries(tasks)) {
+  for (const x of allTasks()) {
     if (x.status === "done") continue;
     const due = dueAt(x);
     if (due > now || now - due > 12 * 3600e3) continue;
-    const key = `nt:${id}:${x.deadline}T${x.time}`;
+    const key = `nt:${x.id}:${x.deadline}T${x.time}`;
     if (localStorage.getItem(key)) continue;
     localStorage.setItem(key, "1");
-    alertDue(x);
-  }
-}
-function alertDue(x) {
-  toast(`⏰ ${x.title}`, null, null, 9000);
-  try { navigator.vibrate?.([200, 100, 200]); } catch {}
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, .25].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.15, ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + d + .2); o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + .2); });
-  } catch {}
-  if ("Notification" in window && Notification.permission === "granted") {
-    try { new Notification(t("dueNow"), { body: x.title, tag: x.title }); } catch {}
+    toast(`⏰ ${x.title}`, null, null, 9000); ping(); sysNotify(t("dueNow"), x.title);
   }
 }
 setInterval(() => { checkDue(); if (view === "tasks") renderList(); }, 30000);
@@ -772,9 +1060,9 @@ $("#exportBtn").addEventListener("click", async () => {
   try { if (!window.XLSX) await loadScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"); }
   catch { toast("Excel library failed to load"); return; }
   const rows = list.map(x => [x.title, x.deadline, x.time || DEFAULT_TIME, t(x.status), stamp(x.createdAt), stamp(x.completedAt),
-    subEntries(x).map(([, s]) => (s.d ? "✓ " : "☐ ") + s.t).join("\n")]);
+    subEntries(x).map(([, s]) => (s.d ? "✓ " : "☐ ") + s.t).join("\n"), others(x).join(", ")]);
   const ws = XLSX.utils.aoa_to_sheet([t("cols"), ...rows]);
-  ws["!cols"] = [{ wch: 44 }, { wch: 12 }, { wch: 13 }, { wch: 14 }, { wch: 17 }, { wch: 17 }, { wch: 44 }];
+  ws["!cols"] = [{ wch: 44 }, { wch: 12 }, { wch: 13 }, { wch: 14 }, { wch: 17 }, { wch: 17 }, { wch: 44 }, { wch: 36 }];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, "Tasks");
   XLSX.writeFile(wb, `tasks-${todayStr()}.xlsx`);
